@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv='refresh' content='90'/>
+    <meta name="google-site-verification" content="rLOMR4PL7PMZyephNkDjL8IsxTZkNuZDKKToXhMZDyM" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Weather Dashboard - District Science Centre, Purulia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.2.96/css/materialdesignicons.min.css">
+</head>
+<body class="windows-theme">
+    <div class="taskbar">
+        <div class="start-menu">
+            <i class="fas fa-cloud-sun"></i>
+            <span>Weather Dashboard</span>
+        </div>
+        <div class="taskbar-center">
+            <div class="time-display" id="taskbar-time"></div>
+        </div>
+        <div class="taskbar-right">
+            <i class="fas fa-wifi"></i>
+            <i class="fas fa-volume-up"></i>
+            <i class="fas fa-battery-full"></i>
+        </div>
+    </div>
+
+    <main class="weather-grid" id="main-dashboard">
+        <div class="title-bar">
+            <div class="title-bar-left">
+                <img src='https://ncsm.gov.in/wp-content/uploads/2013/12/NCSM-Logo.png' alt='NCSM Logo'>
+                <div class="institution-info">
+                    <h2>District Science Centre, Purulia</h2>
+                    <p class="subtitle">A unit of National Council of Science Museums</p>
+                    <p class="subtitle-mini">Ministry of Culture, Government of India</p>
+                </div>
+            </div>
+                    </div>
+       
+                   
+            <div id="dateTime" class="datetime-display"></div>
+           
+            <div class="dashboard-grid">
+                <!-- Temperature Card (Windows 11 Widget Style) -->
+                <div class="win-card temp-card large-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fas fa-thermometer-half"></i>
+                            <h3>Temperature Overview</h3>
+                        </div>
+                        <div class="card-actions">
+                            <button class="icon-btn"><i class="fas fa-expand"></i></button>
+                            <button class="icon-btn"><i class="fas fa-ellipsis-v"></i></button>
+                        </div>
+                    </div>
+                   
+                    <div class="temp-card-content">
+                        <div class="current-temp-section">
+                            <div class="temp-display">
+                                <div class="main-temp">
+                                    <span class="temp-value" id="current-temp">--°C</span>
+                                    <span class="temp-feels">Feels like <span id="feels-temp">--°C</span></span>
+                                </div>
+                                <div class="temp-range-indicator">
+                                    <div class="range-bar">
+                                        <div class="range-fill" id="temp-range-fill"></div>
+                                    </div>
+                                    <div class="range-labels">
+                                        <span id="low-temp">--°C</span>
+                                        <span id="high-temp">--°C</span>
+                                    </div>
+                                </div>
+                            </div>
+                           
+                            <div class="temp-chart-container">
+                                <canvas id="temperatureChart"></canvas>
+                            </div>
+                        </div>
+                       
+                        <div class="temp-details">
+                            <div class="detail-item">
+                                <i class="fas fa-temperature-high" style="color: #ff6b6b;"></i>
+                                <div>
+                                    <div class="detail-label">Today's High</div>
+                                    <div class="detail-value" id="detail-high">--°C</div>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-temperature-low" style="color: #4dabf7;"></i>
+                                <div>
+                                    <div class="detail-label">Today's Low</div>
+                                    <div class="detail-value" id="detail-low">--°C</div>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-temperature-three-quarters" style="color: #ff922b;"></i>
+                                <div>
+                                    <div class="detail-label">24h Average</div>
+                                    <div class="detail-value">--°C</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
+                <!-- Sun/Moon Card -->
+                <div class="win-card sun-moon-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fas fa-sun"></i>
+                            <h3>Sun & Moon Tracker</h3>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="sun-container">
+                            <div class="sun-path"></div>
+                            <div class="sun" id="sun"></div>
+                            <div class="horizon">
+                                <div class="horizon-line"></div>
+                                <div class="horizon-labels">
+                                    <span>6 AM</span>
+                                    <span>12 PM</span>
+                                    <span>6 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="celestial-times">
+                            <div class="time-item sunrise">
+                                <i class="fas fa-sunrise"></i>
+                                <div>
+                                    <div class="time-label">Sunrise</div>
+                                    <div class="time-value" id="sunrise-time">--:-- AM</div>
+                                </div>
+                            </div>
+                            <div class="time-item sunset">
+                                <i class="fas fa-sunset"></i>
+                                <div>
+                                    <div class="time-label">Sunset</div>
+                                    <div class="time-value" id="sunset-time">--:-- PM</div>
+                                </div>
+                            </div>
+                            <div class="time-item daylight">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <div class="time-label">Daylight</div>
+                                    <div class="time-value" id="daylight">--h --m</div>
+                                </div>
+                            </div>
+                        </div>
+                       
+                        <div class="moon-phase-section">
+                            <div class="moon-display">
+                                <div class="moon-icon" id="moon-phase-icon">🌑</div>
+                                <div class="moon-info">
+                                    <div id="moon-phase-details">New Moon</div>
+                                    <div id="moon-illumination">0% illuminated</div>
+                                </div>
+                            </div>
+                            <div class="moon-next">
+                                <div class="moon-next-label">Next Full Moon</div>
+                                <div class="moon-next-date">in 14 days</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
+                <!-- Wind Card -->
+                <div class="win-card wind-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fas fa-wind"></i>
+                            <h3>Wind Conditions</h3>
+                        </div>
+                        <div class="wind-status">
+                            <span class="status-indicator active"></span>
+                            <span id="wind-status-text">Moderate</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="compass-container">
+                            <div class="compass">
+                                <div class="compass-markers">
+                                    <div class="compass-marker">N</div>
+                                    <div class="compass-marker">NE</div>
+                                    <div class="compass-marker">E</div>
+                                    <div class="compass-marker">SE</div>
+                                    <div class="compass-marker">S</div>
+                                    <div class="compass-marker">SW</div>
+                                    <div class="compass-marker">W</div>
+                                    <div class="compass-marker">NW</div>
+                                </div>
+                                <div class="compass-rose"></div>
+                                <div class="needle" id="needle"></div>
+                                <div class="center-dot"></div>
+                                <div class="wind-speed-value" id="compass-wind-speed">--</div>
+                                <div class="wind-unit">km/h</div>
+                            </div>
+                        </div>
+                       
+                        <div class="wind-details">
+                            <div class="wind-stat">
+                                <div class="stat-icon">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-label">Wind Speed</div>
+                                    <div class="stat-value" id="wind-speed">-- km/h</div>
+                                </div>
+                            </div>
+                            <div class="wind-stat">
+                                <div class="stat-icon">
+                                    <i class="fas fa-compass"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-label">Direction</div>
+                                    <div class="stat-value" id="wind-direction">-- --°</div>
+                                </div>
+                            </div>
+                            <div class="wind-stat">
+                                <div class="stat-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-label">Gust Speed</div>
+                                    <div class="stat-value" id="wind-gust">-- km/h</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+            <!-- Weather Metrics Grid -->
+            <div class="metrics-grid">
+                
+               
+                <div class="metrics-cards">
+                    <div class="metric-widget">
+                        <div class="widget-header">
+                            <i class="fas fa-tint" style="color: #339af0;"></i>
+                            <span class="widget-title">Humidity</span>
+                            <div class="widget-trend up">
+                                <i class="fas fa-arrow-up"></i>
+                            </div>
+                        </div>
+                        <div class="widget-value" id="humidity">--%</div>
+                        <div class="widget-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="humidity-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="metric-widget">
+                        <div class="widget-header">
+                            <i class="fas fa-tachometer-alt" style="color: #fa5252;"></i>
+                            <span class="widget-title">Pressure</span>
+                            <div class="widget-trend down">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                        </div>
+                        <div class="widget-value" id="pressure">-- hPa</div>
+                        <div class="widget-gauge">
+                            <div class="gauge-container">
+                                <div class="gauge-fill" id="pressure-gauge"></div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="metric-widget uv-widget">
+                        <div class="widget-header">
+                            <i class="fas fa-sun" style="color: #ffd43b;"></i>
+                            <span class="widget-title">UV Index</span>
+                            <div class="uv-level" id="uv-level">Low</div>
+                        </div>
+                        <div class="widget-value" id="uv-index">--</div>
+                        <div class="uv-scale">
+                            <div class="scale-point low">Low</div>
+                            <div class="scale-point moderate">Mod</div>
+                            <div class="scale-point high">High</div>
+                            <div class="scale-point very-high">V.High</div>
+                            <div class="scale-point extreme">Ext</div>
+                        </div>
+                    </div>
+                   
+                    <div class="metric-widget aqi-widget">
+                        <div class="widget-header">
+                            <i class="fas fa-lungs" style="color: #51cf66;"></i>
+                            <span class="widget-title">Air Quality</span>
+                            <div class="aqi-status" id="aqi-status">Good</div>
+                        </div>
+                        <div class="widget-value" id="aqi">--</div>
+                        <div class="aqi-scale">
+                            <div class="aqi-point good">0-50</div>
+                            <div class="aqi-point moderate">51-100</div>
+                            <div class="aqi-point unhealthy">101-200</div>
+                            <div class="aqi-point very-unhealthy">201-300</div>
+                            <div class="aqi-point hazardous">301+</div>
+                        </div>
+                    </div>
+                   
+                    <div class="metric-widget">
+                        <div class="widget-header">
+                            <i class="fas fa-industry" style="color: #9775fa;"></i>
+                            <span class="widget-title">CO Level</span>
+                        </div>
+                        <div class="widget-value" id="co-level">-- ppm</div>
+                        <div class="co-indicator">
+                            <div class="co-dot safe"></div>
+                            <span>Safe</span>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-widget">
+                        <div class="widget-header">
+                            <i class="fas fa-dust" style="color: #868e96;"></i>
+                            <span class="widget-title">PM2.5</span>
+                        </div>
+                        <div class="widget-value" id="pm25">-- µg/m³</div>
+                        <div class="pm-indicator">
+                            <div class="pm-bar">
+                                <div class="pm-fill pm25-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-widget">
+                        <div class="widget-header">
+                            <i class="fas fa-dust" style="color: #495057;"></i>
+                            <span class="widget-title">PM10</span>
+                        </div>
+                        <div class="widget-value" id="pm10">-- µg/m³</div>
+                        <div class="pm-indicator">
+                            <div class="pm-bar">
+                                <div class="pm-fill pm10-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="metric-widget rain-widget">
+                        <div class="widget-header">
+                            <i class="fas fa-cloud-rain" style="color: #4dabf7;"></i>
+                            <span class="widget-title">Rainfall (1h)</span>
+                            <div class="rain-intensity" id="rain-intensity">Light</div>
+                        </div>
+                        <div class="widget-value" id="current-rainfall">-- mm</div>
+                        <div class="rain-animation-container">
+                            <div class="rain-drops" id="rain-animation"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+                   
+        <div class="status-bar">
+            <div class="status-left">
+                <span class="status-text">
+                    <i class="fas fa-code-branch"></i>
+                    Developed by Innovation Hub • District Science Centre, Purulia
+                </span>
+            </div>
+            <div class="status-center">
+                <span class="status-members">
+                    <i class="fas fa-users"></i>
+                    Team: Sumanta Ghosh, Amit Biswas, Abhipsa Paul, Sangita Pal & Himanshu Dixit
+                </span>
+            </div>
+            <div class="status-right">
+                <span class="status-version">
+                    <i class="fas fa-cloud"></i>
+                    Live Weather Dashboard v2.0
+                </span>
+            </div>
+        </div>
+       
+        <div class="footer">
+            <div class="footer-left">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=https://dscinnovationhub.github.io/dscinnovationhub/#"
+                     alt="DSC Innovation Hub QR Code"
+                     class="qr-code">
+                <div class="qr-info">
+                    <span class="qr-title">Scan for more information</span>
+                    <span class="qr-subtitle">Innovation Hub Purulia</span>
+                </div>
+            </div>
+            <div class="footer-center">
+                © All Copyright Reserved 2025 • District Science Centre, Purulia • West Bengal, India
+            </div>
+               </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
